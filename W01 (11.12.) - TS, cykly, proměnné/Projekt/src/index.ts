@@ -1,114 +1,55 @@
-// let i = ano();
-
-// function ano() {
-//    let i: number = 36;
-
-//     return (i + 2);
-// }
-
-// console.log(i);
-
-
-// function baf(x: number, y: number): void {
-//     let vysledek = x + y
-//     console.log(vysledek);
-// }
-
-// let a = 10;
-// let b = 20;
-
-// // baf(a, b);
 
 
 
 
-
-// let cislo: number | null = null;
-
-// cislo = 10;
-// let cisloN = cislo ?? + 10;
-
-// if (cislo != null) {
-//     let x = cislo + 1;
-//     console.log(x);
-// } else {
-//     if(cislo == null) {
-
-    
-//     let x = cislo + 5;
-//     console.log(x);
-//     }
-// }
+// 10.12.
 
 
-// let x  = 10;
-// let y = (x > 5) ? 10 : 20;
-// // let y: number;
+let user = "Petr";
+let age = 18;
+let accountActive = true
+let initialBalance = 5000
+let transactions: number[] = [1500, -250, -400, 800]
 
-// if (x>5) {
-//     y = 10;
-// } else {
-//     y = 20
-// }
-
-// console.log(y);
-
-
-// function add (x: number, y: number): number {
-//     return x + y;
-// }
-
-// const add = (x: number, y: number): number => {
-//     return x + y;
-// }
-
-// const subtract = (i: number, j: number): number => {
-//     let vysledek = i-j;
-//     return vysledek;
-// }
-
-// let vysledek = subtract(10, 4);
-
-// console.log(vysledek);
-
-
-function proved(akce: (x: number, y: number) => number) {
-    let vysledek = akce(10, 20);
+function countAll(seznam: number[], cislo: number): number {
+    let vysledek = initialBalance;
+    for (cislo of seznam) {
+        vysledek += cislo;
+    }
     return vysledek;
 }
 
-// let ano = proved(add);
+function countonlyIFPositive(seznam: number[], cislo: number): number {
+    let vysledek = 0;
+    for (cislo of seznam) {
+        if (cislo > 0) {
+            vysledek += cislo;
+        }
+    }
+    return vysledek;
+}
 
-
-// console.log(ano);
-
-
-
-
-let seznam: number[] = [1, 2, 3, 4, 5];
-
-
-// for (let cislo of seznam) {
-//     // console.log(cislo);
-// }
-
-// function array_proved_akci_pro_kazdy_prvek (seznam: number[], akce: (item: number) => void) {
-//     for (let item of seznam) {
-//         akce(item);
-//     }
-// }
-
-function vypis(item: number): void {
-    console.log(item);
+function countonlyIFNegative(seznam: number[], cislo: number): number {
+    let vysledek = 0;
+    for (cislo of seznam) {
+        if (cislo < 0) {
+            vysledek -= cislo; // jinak by se expenses ukazovaly jako negativně
+        }
+    }
+    return vysledek;
 }
 
 
-// array_proved_akci_pro_kazdy_prvek(seznam, pricti10avypis);
+console.log("User:", user);
+console.log("Age:", age);
+console.log("Acoount active:", accountActive);
+console.log("Initial balance:", initialBalance);
+console.log("Transactions:", transactions);
+console.log("Current balance:", countAll(transactions, initialBalance));
+console.log("Total income:", countonlyIFPositive(transactions, 0));
+console.log("Total expenses:", countonlyIFNegative(transactions, 0));
 
-// function pricti10avypis(item: number): void {
-//     console.log(item + 10);
-
-// }
 
 
-seznam.forEach(vypis);
+
+
